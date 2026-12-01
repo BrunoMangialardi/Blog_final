@@ -46,6 +46,7 @@ El objetivo es implementar las principales funcionalidades de un sistema de gest
 
 ```bash
 git clone https://github.com/BrunoMangialardi/Blog_final.git
+cd Blog_final
 ```
 
 Ingresar a la carpeta del proyecto.
