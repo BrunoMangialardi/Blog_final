@@ -1,0 +1,23 @@
+
+# Entorno virtual
+.venv/
+venv/
+
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]
+
+# Base de datos local
+db.sqlite3
+
+# Archivos de configuración privados
+.env
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos temporales del editor
+.vscode/
+
+media/

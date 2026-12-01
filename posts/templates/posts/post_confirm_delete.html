@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Eliminar publicación</title>
+</head>
+<body>
+
+    <h1>Eliminar publicación</h1>
+
+    <p>
+        ¿Estás seguro de que querés eliminar
+        "{{ post.title }}"?
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit">
+            Sí, eliminar publicación
+        </button>
+    </form>
+
+    <a href="{% url 'post_list' %}">
+        Cancelar y volver al inicio
+    </a>
+
+</body>
+</html>

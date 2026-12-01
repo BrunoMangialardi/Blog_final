@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear cuenta</title>
+</head>
+<body>
+
+    <h1>Registrarse</h1>
+
+    <p>Creá tu cuenta para participar en nuestro blog.</p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Crear cuenta</button>
+
+    </form>
+
+    <a href="/">Volver al inicio</a>
+
+</body>
+</html>

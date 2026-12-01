@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear publicación</title>
+</head>
+<body>
+
+    <h1>Nueva publicación</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Guardar publicación</button>
+
+    </form>
+
+    <a href="{% url 'post_list' %}">Volver al inicio</a>
+
+</body>
+</html>

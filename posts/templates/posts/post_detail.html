@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ post.title }}</title>
+</head>
+<body>
+
+    <h1>{{ post.title }}</h1>
+
+    <p>
+        Publicado por: {{ post.author.username }}
+    </p>
+
+    <p>
+        Fecha de publicación: {{ post.created_at|date:"d/m/Y H:i" }}
+    </p>
+
+    {% if post.image %}
+        <img src="{{ post.image.url }}" alt="{{ post.title }}" width="400">
+    {% endif %}
+
+    <div>
+        {{ post.content|linebreaks }}
+    </div>
+
+    <hr>
+
+    <a href="{% url 'post_list' %}">Volver a todas las publicaciones</a>
+
+    {% if user.is_authenticated and user == post.author %}
+        <br>
+        <a href="{% url 'post_edit' post.pk %}">Editar publicación</a>
+        <br>
+        <a href="{% url 'post_delete' post.pk %}">Eliminar publicación</a>
+    {% endif %}
+
+</body>
+</html>

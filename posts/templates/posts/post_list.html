@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi primer blog</title>
+</head>
+<body>
+
+    <h1>Bienvenido a mi blog</h1>
+
+    <p>Mis publicaciones</p>
+
+    {% if user.is_authenticated %}
+
+    <p>Sesión iniciada como: {{ user.username }}</p>
+
+    <a href="{% url 'perfil' %}">Mi perfil</a>
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Cerrar sesión</button>
+    </form>
+
+{% else %}
+
+    <a href="{% url 'login' %}">Iniciar sesión</a>
+
+    <a href="{% url 'register' %}">Registrarse</a>
+
+{% endif %}
+    
+    <a href="{% url 'post_create' %}">
+    Nueva publicación
+</a>
+
+    {% for post in posts %}
+
+        <article>
+            <h2>{{ post.title }}</h2>
+
+            <a href="{% url 'post_detail' post.pk %}">Leer publicación</a>
+
+            <p>
+                Autor: {{ post.author }}
+            </p>
+
+            <p>
+                Fecha: {{ post.created_at|date:"d/m/Y" }}
+            </p>
+
+            <div>
+                {{ post.content|linebreaks }}
+            </div>
+
+            {% if user.is_authenticated and user == post.author %}
+
+    <a href="{% url 'post_edit' post.pk %}">
+        Editar publicación
+    </a>
+
+    <a href="{% url 'post_delete' post.pk %}">
+        Eliminar publicación
+    </a>
+
+{% endif %}
+
+            {% if post.image %}
+                <img src="{{ post.image.url }}"
+                     alt="{{ post.title }}"
+                     width="400">
+            {% endif %}
+        </article>
+
+        <hr>
+
+    {% empty %}
+
+        <p>Todavía no hay publicaciones.</p>
+
+    {% endfor %}
+
+</body>
+</html>
