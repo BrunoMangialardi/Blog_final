@@ -15,6 +15,7 @@ El objetivo es implementar las principales funcionalidades de un sistema de gest
 - SQLite3
 - Pillow
 - HTML
+- Python-dotenv
 
 ## Funcionalidades
 
@@ -44,7 +45,7 @@ El objetivo es implementar las principales funcionalidades de un sistema de gest
 ### 1. Clonar el repositorio
 
 ```bash
-git clone URL_DEL_REPOSITORIO
+git clone https://github.com/BrunoMangialardi/Blog_final.git
 ```
 
 Ingresar a la carpeta del proyecto.
@@ -68,20 +69,27 @@ En Windows PowerShell:
 ```bash
 pip install -r requirements.txt
 ```
+### 5. Configurar la clave secreta
 
-### 5. Aplicar las migraciones
+Crear un archivo `.env` en la carpeta principal del proyecto y agregar:
+
+DJANGO_SECRET_KEY=tu_clave_secreta
+
+Reemplazar `tu_clave_secreta` por una clave generada localmente.
+
+### 6. Aplicar las migraciones
 
 ```bash
 python manage.py migrate
 ```
 
-### 6. Crear un superusuario (opcional)
+### 7. Crear un superusuario (opcional)
 
 ```bash
 python manage.py createsuperuser
 ```
 
-### 7. Ejecutar el servidor
+### 8. Ejecutar el servidor
 
 ```bash
 python manage.py runserver
